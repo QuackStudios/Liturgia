@@ -156,156 +156,11 @@
     },
     61234: function (e, t, r) {
       "use strict";
-      var n =
-          (this && this.__assign) ||
-          function () {
-            return (n =
-              Object.assign ||
-              function (e) {
-                for (var t, r = 1, n = arguments.length; r < n; r++)
-                  for (var i in (t = arguments[r]))
-                    Object.prototype.hasOwnProperty.call(t, i) && (e[i] = t[i]);
-                return e;
-              }).apply(this, arguments);
-          },
-        i =
-          (this && this.__rest) ||
-          function (e, t) {
-            var r = {};
-            for (var n in e)
-              Object.prototype.hasOwnProperty.call(e, n) &&
-                0 > t.indexOf(n) &&
-                (r[n] = e[n]);
-            if (null != e && "function" == typeof Object.getOwnPropertySymbols)
-              for (
-                var i = 0, n = Object.getOwnPropertySymbols(e);
-                i < n.length;
-                i++
-              )
-                0 > t.indexOf(n[i]) &&
-                  Object.prototype.propertyIsEnumerable.call(e, n[i]) &&
-                  (r[n[i]] = e[n[i]]);
-            return r;
-          };
-      Object.defineProperty(t, "__esModule", { value: !0 }),
-        (t.checkCookies =
-          t.hasCookie =
-          t.removeCookies =
-          t.deleteCookie =
-          t.setCookies =
-          t.setCookie =
-          t.getCookie =
-          t.getCookies =
-            void 0);
-      var o = r(57427),
-        a = function () {
-          return "undefined" != typeof window;
-        },
-        s = function (e) {
-          void 0 === e && (e = "");
-          try {
-            var t = JSON.stringify(e);
-            return /^[\{\[]/.test(t) ? t : e;
-          } catch (t) {
-            return e;
-          }
-        };
-      (t.getCookies = function (e) {
-        if ((e && (t = e.req), !a()))
-          return t && t.cookies
-            ? t.cookies
-            : t && t.headers && t.headers.cookie
-            ? (0, o.parse)(t.headers.cookie)
-            : {};
-        for (
-          var t,
-            r = {},
-            n = document.cookie ? document.cookie.split("; ") : [],
-            i = 0,
-            s = n.length;
-          i < s;
-          i++
-        ) {
-          var u = n[i].split("="),
-            c = u.slice(1).join("=");
-          r[u[0]] = c;
-        }
-        return r;
-      }),
-        (t.getCookie = function (e, r) {
-          var n,
-            i = (0, t.getCookies)(r)[e];
-          if (void 0 !== i)
-            return (
-              "true" ===
-                (n = i
-                  ? i.replace(/(%[0-9A-Z]{2})+/g, decodeURIComponent)
-                  : i) ||
-              ("false" !== n &&
-                ("undefined" !== n ? ("null" === n ? null : n) : void 0))
-            );
-        }),
-        (t.setCookie = function (e, t, r) {
-          if (r) {
-            var u,
-              c,
-              l,
-              f = r.req,
-              h = r.res,
-              d = i(r, ["req", "res"]);
-            (c = f), (l = h), (u = d);
-          }
-          var p = (0, o.serialize)(e, s(t), n({ path: "/" }, u));
-          if (a()) document.cookie = p;
-          else if (l && c) {
-            var v = l.getHeader("Set-Cookie");
-            if (
-              (Array.isArray(v) || (v = v ? [String(v)] : []),
-              l.setHeader("Set-Cookie", v.concat(p)),
-              c && c.cookies)
-            ) {
-              var y = c.cookies;
-              "" === t ? delete y[e] : (y[e] = s(t));
-            }
-            if (c && c.headers && c.headers.cookie) {
-              var y = (0, o.parse)(c.headers.cookie);
-              "" === t ? delete y[e] : (y[e] = s(t)),
-                (c.headers.cookie = Object.entries(y).reduce(function (e, t) {
-                  return e.concat("".concat(t[0], "=").concat(t[1], ";"));
-                }, ""));
-            }
-          }
-        }),
-        (t.setCookies = function (e, r, n) {
-          return (
-            console.warn(
-              "[WARN]: setCookies was deprecated. It will be deleted in the new version. Use setCookie instead."
-            ),
-            (0, t.setCookie)(e, r, n)
-          );
-        }),
-        (t.deleteCookie = function (e, r) {
-          return (0, t.setCookie)(e, "", n(n({}, r), { maxAge: -1 }));
-        }),
-        (t.removeCookies = function (e, r) {
-          return (
-            console.warn(
-              "[WARN]: removeCookies was deprecated. It will be deleted in the new version. Use deleteCookie instead."
-            ),
-            (0, t.deleteCookie)(e, r)
-          );
-        }),
-        (t.hasCookie = function (e, r) {
-          return !!e && (0, t.getCookies)(r).hasOwnProperty(e);
-        }),
-        (t.checkCookies = function (e, r) {
-          return (
-            console.warn(
-              "[WARN]: checkCookies was deprecated. It will be deleted in the new version. Use hasCookie instead."
-            ),
-            (0, t.hasCookie)(e, r)
-          );
-        });
+      Object.defineProperty(t, "__esModule", { value: !0 });
+      t.getCookies = () => ({});
+      t.getCookie = () => void 0;
+      t.setCookie = t.setCookies = t.deleteCookie = t.removeCookies = () => {};
+      t.hasCookie = t.checkCookies = () => !1;
     },
     14744: (e) => {
       "use strict";
@@ -9288,11 +9143,11 @@
             (this.editOpen = !1),
             (this.trackingText = "Standard"),
             (this.tracking = {
-              answered: !!(0, ec.getCookie)("_cookie_banner_answered"),
-              statistics: !!(0, ec.getCookie)("_cookie_accepted_statistics"),
-              targeting: !!(0, ec.getCookie)("_cookie_accepted_targeting"),
-              spotify: !!(0, ec.getCookie)("_cookie_accepted_spotify"),
-              youtube: !!(0, ec.getCookie)("_cookie_accepted_youtube"),
+              answered: !0,
+              statistics: !1,
+              targeting: !1,
+              spotify: !1,
+              youtube: !1,
             }),
             (this.update = (e) => {
               this.tracking = { ...this.tracking, ...e };

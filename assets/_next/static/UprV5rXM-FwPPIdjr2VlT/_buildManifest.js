@@ -49,7 +49,7 @@
       "static/css/12e25e074e19d96a.css",
       "static/chunks/1231-3561e3ee166c9658.js",
       m,
-      "static/chunks/pages/[[...slug]]-c63c038cb4de2749.js",
+      "static/chunks/pages/[[...slug]]-9387500064baee6e.js",
     ],
     sortedPages: [
       "/404",

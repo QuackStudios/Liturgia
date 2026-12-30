@@ -29856,26 +29856,6 @@ attempted value: ${s}
                 }
                 var I = void 0;
                 I =
-                  (function (e) {
-                    if (
-                      ("undefined" == typeof document
-                        ? "undefined"
-                        : u(document)) === "object" &&
-                      "string" == typeof document.cookie
-                    )
-                      for (
-                        var t = "".concat(e, "="),
-                          r = document.cookie.split(";"),
-                          n = 0;
-                        n < r.length;
-                        n++
-                      ) {
-                        for (var i = r[n]; " " === i.charAt(0); )
-                          i = i.substring(1);
-                        if (0 === i.indexOf(t))
-                          return i.substring(t.length, i.length);
-                      }
-                  })("_ALGOLIA") ||
                   "anonymous-".concat(
                     "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
                       /[xy]/g,
@@ -29901,21 +29881,7 @@ attempted value: ${s}
                   ? _(V, P, C)
                   : H
                   ? _(H, E, T)
-                  : I &&
-                    (_(I, I, void 0),
-                    ((null != n && n.useCookie) ||
-                      (null !== (b = O) && void 0 !== b && b.useCookie)) &&
-                      ((t = I),
-                      (l =
-                        (null == n ? void 0 : n.cookieDuration) ||
-                        (null === (j = O) || void 0 === j
-                          ? void 0
-                          : j.cookieDuration)),
-                      (c = new Date()).setTime(c.getTime() + (l || 15552e6)),
-                      (h = "expires=".concat(c.toUTCString())),
-                      (document.cookie = "_ALGOLIA="
-                        .concat(t, ";")
-                        .concat(h, ";path=/")))),
+                  : I && _(I, I, void 0),
                   S(
                     "onUserTokenChange",
                     function (e) {
