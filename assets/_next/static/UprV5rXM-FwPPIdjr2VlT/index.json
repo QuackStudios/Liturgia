@@ -106,11 +106,35 @@
       },
       "messages": {
         "common": {
+          "cookieBanner": {
+            "popupTitle": "Your data, your choice",
+            "text": "This website uses cookies to tailer content and provide a better user experience with the help of statistics and web analysis.",
+            "acceptSelection": "Accept selection",
+            "acceptAll": "Accept all",
+            "accept": "Accept",
+            "title": "Welcome",
+            "manageSettings": "Manage settings",
+            "readMore": "Read more about what this means",
+            "option": {
+              "necessary": "Necessary",
+              "statistics": "Statistics",
+              "targeting": "Targeting"
+            }
+          },
           "pastEvents": "Past events",
+          "podcasts": {
+            "consentMessage": "You have to allow third party cookies, to listen to this podcast.",
+            "allowCookies": "Allow cookies"
+          },
+          "video": {
+            "consentMessage": "This video requires cookies to be enabled. You can consent to targeting cookies here:",
+            "allowCookies": "Allow cookies"
+          },
           "button": {
             "openMenu": "Open menu",
             "closeMenu": "Close menu",
             "readMore": "Read more",
+            "changeCookies": "Change settings",
             "showMore": "Show more",
             "showLess": "Show less",
             "open": "Open",
@@ -221,7 +245,12 @@
           "proceedToLanguage": "Do you wish to proceed to the {lang} site?",
           "photoBy": "Photo by",
           "readTime": "Read time",
-          "minutes": "minutes"
+          "minutes": "minutes",
+          "cookieConsent": {
+            "codeBlockConsent": "This content requires cookies to be enabled.",
+            "renewConsent": "Renew consent"
+          },
+          "editConsent": "Edit consent"
         }
       },
       "locale": "en",
@@ -827,6 +856,21 @@
               "url": "/privacy-policy"
           }
       },
+      "socials_link_BlockType:{\"uid\":\"734aef24-7dd1-404f-8d65-31b05f255bce\",\"siteId\":1,\"id\":\"307449\"}": {
+          "__typename": "socials_link_BlockType",
+          "id": "307449",
+          "uid": "734aef24-7dd1-404f-8d65-31b05f255bce",
+          "siteId": 1,
+          "typeHandle": "link",
+          "itemLink": {
+              "__typename": "linkField_Link",
+              "target": "_blank",
+              "text": "Cookie Policy",
+              "title": null,
+              "type": "url",
+              "url": "/cookie-policy"
+          }
+        },
         "footer_GlobalSet:{\"uid\":\"b4dc18dd-e0a1-42c5-a2de-6da3fd1b55a5\",\"siteId\":1,\"id\":\"37\"}": {
           "__typename": "footer_GlobalSet",
           "id": "37",
@@ -859,6 +903,9 @@
             },
             {
               "__ref": "socials_link_BlockType:{\"uid\":\"fbdd9b44-93fa-437e-a4b8-3aed94760aa2\",\"siteId\":1,\"id\":\"20755\"}"
+            },
+            {
+              "__ref": "socials_link_BlockType:{\"uid\":\"734aef24-7dd1-404f-8d65-31b05f255bce\",\"siteId\":1,\"id\":\"307449\"}"
             },
             {
               "__ref": "socials_link_BlockType:{\"uid\":\"b7bd3ce4-f3c5-4997-a045-331f494cbfde\",\"siteId\":1,\"id\":\"20756\"}"

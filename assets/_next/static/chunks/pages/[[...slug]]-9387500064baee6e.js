@@ -4704,7 +4704,42 @@
                 ),
           });
         },
-        cookiebotIntegration: () => null,
+        cookiebotIntegration: (e) => {
+          let { module: n } = e,
+            t = (0, B.useRef)(null);
+          return (
+            (0, B.useEffect)(() => {
+              let e = new DOMParser()
+                .parseFromString(n.script, "text/html")
+                .querySelector("script"),
+                l = null == e ? void 0 : e.getAttribute("src"),
+                i = null == e ? void 0 : e.getAttribute("id");
+              if (l) {
+                let e = document.createElement("script");
+                (e.src = l),
+                  (e.async = !0),
+                  (e.id = i),
+                  t.current.appendChild(e);
+              }
+            }, [n.script]),
+            (0, T.jsxs)("div", {
+              className: "cookiebot-integration module-margin",
+              children: [
+                n.title &&
+                (0, T.jsx)("h2", {
+                  className: "h2-text-alt flex-1 r-mb-10",
+                  children: n.title,
+                }),
+                (0, T.jsx)("div", {
+                  className:
+                    "wysiwyg r-max-w-[67.5rem] flex-1 text-asphalt r-text-lg",
+                  id: "cookie-content",
+                  ref: t,
+                }),
+              ],
+            })
+          );
+        },
         buttons: (e) => {
           let { module: n } = e,
             { button: t, button2: l } = n;
@@ -8565,7 +8600,116 @@
           "XING-contenttabreceiver",
           "Chrome-Lighthouse",
         ],
-        l0 = () => null;
+        l0 = (e) => {
+          var n, t;
+          let { globals: l } = e,
+            i = (0, lC.getCookie)("__locationRedirect"),
+            r = (0, H.useTranslations)(""),
+            a = (0, np.useRouter)(),
+            [s, o] = (0, B.useState)(!0),
+            [d, c] = (0, B.useState)(null),
+            [u, m] = (0, B.useState)(null),
+            { currentSite: p } = l,
+            { siteId: h, locale: g } = p,
+            x = a.asPath;
+          (0, U.E)(() => {
+            i ||
+              u ||
+              d ||
+              setTimeout(() => {
+                let e = window.eval(
+                  "\n        var result = 0;\n        for (var i = 0; i < 10; i++) {\n          result += i;\n        }\n        result;\n      "
+                ),
+                  n = window.navigator.userAgent.toLowerCase();
+                lK.some((e) => n.includes(e)) ||
+                  45 !== e ||
+                  fetch(
+                    "/api/needsRedirect?siteId="
+                      .concat(h, "&locale=")
+                      .concat(g, "&pathname=")
+                      .concat(x),
+                    {
+                      method: "GET",
+                      headers: { "Content-Type": "application/json" },
+                    }
+                  )
+                    .then((e) => e.json())
+                    .then((e) => {
+                      let n = null == e ? void 0 : e.needsRedirect;
+                      console.log("redirect", { res: e, redirect: n }),
+                        n && (o(!0), c(null == n ? void 0 : n.siteId), m(n));
+                    })
+                    .catch((e) => console.error(e));
+                let t = new Date(),
+                  l = new Date(t.setMonth(t.getMonth() + 1));
+                (0, lC.setCookie)("__locationRedirect", "true", { expires: l });
+              }, 2e3);
+          }, [h, g, x]);
+          let v =
+            (null === (t = lM.sites.find((e) => e.siteId == d)) || void 0 === t
+              ? void 0
+              : null === (n = t.name) || void 0 === n
+                ? void 0
+                : n.split("/")[0]) || "";
+          return (0, T.jsx)(nh.N, {
+            children:
+              s &&
+              u &&
+              (0, T.jsxs)(eW.P.div, {
+                initial: { marginTop: "-2.75rem" },
+                animate: { marginTop: 0 },
+                exit: { marginTop: "-2.75rem" },
+                transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+                className:
+                  "language-redirect relative flex flex-col sm:flex-row sm:items-center sm:justify-center gap-2 z-50 bg-asphalt p-2 sm:h-[2.75rem]",
+                children: [
+                  (0, T.jsx)("p", {
+                    className: "sm:mr-6 text-white text-xs",
+                    children: r("proceedToLanguage", { lang: v }),
+                  }),
+                  (0, T.jsxs)("div", {
+                    className: "flex gap-1 sm:gap-2 items-center",
+                    children: [
+                      (0, T.jsx)(lW, { data: u, current: d, setCurrent: c }),
+                      (0, T.jsx)("button", {
+                        onClick: () => {
+                          var e;
+                          o(!1),
+                            a.push(
+                              null ===
+                                (e = u.allLocales.find((e) => e.siteId == d)) ||
+                                void 0 === e
+                                ? void 0
+                                : e.url
+                            );
+                        },
+                        className:
+                          "bg-white rounded-[6.25rem] text-asphalt px-3 py-1 text-xs hover:bg-[#3B3B3B] hover:text-white transition-colors duration-300",
+                        children: r("continue"),
+                      }),
+                      (0, T.jsx)("button", {
+                        className:
+                          "hover:rotate-[360deg] transition-transform duration-300 absolute top-0 right-0 sm:relative",
+                        onClick: () => {
+                          o(!1);
+                        },
+                        children: (0, T.jsx)("svg", {
+                          viewBox: "0 0 48 48",
+                          fill: "none",
+                          xmlns: "http://www.w3.org/2000/svg",
+                          className: "w-8 h-8 sm:w-12 sm:h-12",
+                          children: (0, T.jsx)("path", {
+                            d: "M15.5147 15.4853L32.4853 32.4558M32.4853 15.4853L15.5147 32.4558",
+                            className: "stroke-white",
+                          }),
+                        }),
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+          });
+        };
       function l1() {
         return (l1 = Object.assign
           ? Object.assign.bind()
@@ -10033,7 +10177,23 @@
       t.d(n, { y: () => i });
       var l = t(96540);
       let i = () =>
-        (0, l.useCallback)(() => {}, []);
+        (0, l.useCallback)((e) => {
+          var n, t, l, i, r;
+          window.dataLayer = window.dataLayer || [];
+          let a =
+            null === (r = window) || void 0 === r
+              ? void 0
+              : null === (i = r.__NEXT_DATA__) || void 0 === i
+                ? void 0
+                : null === (l = i.props) || void 0 === l
+                  ? void 0
+                  : null === (t = l.pageProps) || void 0 === t
+                    ? void 0
+                    : null === (n = t.currentSite) || void 0 === n
+                      ? void 0
+                      : n.name;
+          window.dataLayer.push({ country: a, ...e });
+        }, []);
     },
   },
   (e) => {
